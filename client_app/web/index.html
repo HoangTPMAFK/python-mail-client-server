@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eel Mail</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="text/javascript" src="/eel.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Eel Mail</h1>
+    <div id="userBadge"></div>
+  </header>
+
+  <!-- ==== LOGIN ==== -->
+  <section id="view-login" class="view">
+    <div class="card">
+      <h2>Login</h2>
+      <label>Username <input id="login-username" /></label>
+      <label>Password <input id="login-password" type="password" /></label>
+      <button id="btn-login">Login</button>
+      <p class="hint">Try <b>alice/alice123</b> or <b>bob/bob123</b></p>
+      <p class="hint">Chưa có tài khoản? <a href="#" id="link-signup">Đăng ký ngay</a></p>
+      <div id="login-error" class="error"></div>
+    </div>
+  </section>
+
+  <!-- ==== SIGNUP ==== -->
+  <section id="view-signup" class="view hidden">
+    <div class="card">
+      <h2>Đăng ký</h2>
+      <label>Username <input id="signup-username" /></label>
+      <label>Password <input id="signup-password" type="password" /></label>
+      <button id="btn-signup">Tạo tài khoản</button>
+      <p class="hint"><a href="#" id="link-back-login">Quay lại đăng nhập</a></p>
+      <div id="signup-status" class="error"></div>
+    </div>
+  </section>
+
+  <!-- ==== MAIN APP ==== -->
+  <section id="view-app" class="view hidden">
+    <div class="layout">
+      <aside>
+        <button id="nav-inbox" class="nav active">Inbox</button>
+        <button id="nav-compose" class="nav">Compose</button>
+      </aside>
+      <main>
+        <!-- Inbox Panel -->
+        <div id="panel-inbox">
+          <h2>Inbox</h2>
+          <table id="tbl-inbox">
+            <thead><tr><th>From</th><th>Title</th></tr></thead>
+            <tbody id="inbox-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Compose Panel -->
+        <div id="panel-compose" class="hidden">
+          <h2>Compose</h2>
+          <label>To <input id="cmp-to" placeholder="alice or bob" /></label>
+          <label>Title <input id="cmp-title" /></label>
+          <label>Content <textarea id="cmp-content"></textarea></label>
+          <button id="btn-send">Send</button>
+          <div id="send-status"></div>
+        </div>
+
+        <!-- Mail Detail Dialog -->
+        <dialog id="dlg-detail">
+          <h3 id="d-title"></h3>
+          <div class="meta">
+            <div><b>From</b>: <span id="d-from"></span></div>
+            <div><b>Sender IP</b>: <span id="d-ip"></span></div>
+            <div><b>Time</b>: <span id="d-time"></span></div>
+          </div>
+          <pre id="d-content"></pre>
+          <button id="dlg-close">Close</button>
+        </dialog>
+      </main>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
